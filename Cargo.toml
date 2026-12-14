@@ -1,0 +1,17 @@
+[package]
+name = "faker-br"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+
+authors = ["daniel-dos"]
+description = "Dados fictícios brasileiros válidos: CPF, CNPJ, nomes, contatos e endereços"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+
+keywords = ["faker", "fake-data", "brazil", "cpf", "cnpj"]
+categories = ["development-tools::testing"]
+exclude = ["AGENTS.md"]
+
+[dependencies]
+rand = "0.10"
