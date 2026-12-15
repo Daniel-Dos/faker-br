@@ -24,7 +24,7 @@ pub fn primeiro_nome() -> &'static str {
     primeiro_nome_com(&mut rand::rng())
 }
 
-fn primeiro_nome_com<R: RngExt>(rng: &mut R) -> &'static str {
+pub(crate) fn primeiro_nome_com<R: RngExt>(rng: &mut R) -> &'static str {
     dados::NOMES
         .choose(rng)
         .copied()
@@ -46,7 +46,7 @@ pub fn sobrenome() -> &'static str {
     sobrenome_com(&mut rand::rng())
 }
 
-fn sobrenome_com<R: RngExt>(rng: &mut R) -> &'static str {
+pub(crate) fn sobrenome_com<R: RngExt>(rng: &mut R) -> &'static str {
     dados::SOBRENOMES
         .choose(rng)
         .copied()
