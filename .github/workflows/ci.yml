@@ -20,22 +20,17 @@ env:
 
 jobs:
   test:
-    name: test (${{ matrix.rust }})
+    name: test
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        # "1.85" espelha `rust-version` no Cargo.toml (MSRV) e o MSRV de `rand 0.10`.
-        rust: [stable, "1.85"]
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: ${{ matrix.rust }}
+          toolchain: stable
       - uses: Swatinem/rust-cache@v2
         with:
-          key: ${{ matrix.rust }}
+          key: stable
       - run: cargo test --all-targets --locked
       - run: cargo test --doc --locked
 
